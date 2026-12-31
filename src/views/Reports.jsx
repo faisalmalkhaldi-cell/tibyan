@@ -1,4 +1,4 @@
-import { useStore } from '../store'
+﻿import { useStore } from '../store'
 import { Avatar, Stars } from '../components/ui'
 import { studentStats, toAr } from '../utils'
 
@@ -9,7 +9,7 @@ export default function Reports({ onOpen }) {
     <div className="space-y-4">
       <h1 className="text-2xl font-bold text-brand-800">تقارير تقدّم الطلاب</h1>
       <div className="card !p-0 overflow-x-auto">
-        <table className="w-full text-sm min-w-[640px]">
+        <table className="w-full text-sm min-w-[540px]">
           <thead className="bg-brand-800 text-gold-300 text-xs"><tr>
             {['الطالب', 'الجلسات', 'التقييم', 'الأخطاء', 'الترددات', 'الحضور', 'إنجاز الورد'].map((h) => <th key={h} className="p-3 text-start font-semibold">{h}</th>)}
           </tr></thead>
@@ -31,3 +31,4 @@ export default function Reports({ onOpen }) {
     </div>
   )
 }
+

@@ -1,4 +1,4 @@
-import { SURAHS, AYAHS, TOTAL_PAGES } from '../data/quranData'
+﻿import { SURAHS, AYAHS, TOTAL_PAGES } from '../data/quranData'
 import { toAr } from '../utils'
 
 export const Stars = ({ value = 0, onChange, size = 'text-xl' }) => (
@@ -10,7 +10,7 @@ export const Stars = ({ value = 0, onChange, size = 'text-xl' }) => (
   </div>
 )
 
-export function Ring({ value, size = 120, label }) {
+export function Ring({ value, size = 120, label, dark }) {
   const r = size / 2 - 10, c = 2 * Math.PI * r
   return (
     <div className="relative" style={{ width: size, height: size }}>
@@ -20,8 +20,8 @@ export function Ring({ value, size = 120, label }) {
           strokeDasharray={c} strokeDashoffset={c * (1 - value / 100)} className="transition-all duration-700" />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="text-2xl font-bold text-brand-800">{toAr(Math.round(value))}٪</span>
-        {label && <span className="text-[11px] text-brand-600">{label}</span>}
+        <span className={`${size < 80 ? 'text-sm' : 'text-2xl'} font-bold ${dark ? 'text-white' : 'text-brand-800'}`}>{toAr(Math.round(value))}٪</span>
+        {label && <span className={`text-[11px] ${dark ? 'text-gold-300' : 'text-brand-600'}`}>{label}</span>}
       </div>
     </div>
   )
@@ -65,3 +65,6 @@ export function WirdPicker({ value, onChange }) {
   )
   return <div className="space-y-2">{row('fromSurah', 'fromAyah', 'من (سورة / آية)')}{row('toSurah', 'toAyah', 'إلى (سورة / آية)')}</div>
 }
+
+
+

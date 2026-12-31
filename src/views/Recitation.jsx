@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { useStore } from '../store'
 import MushafPage, { Legend } from '../components/MushafPage'
 import WordMenu from '../components/WordMenu'
@@ -41,7 +41,7 @@ export default function Recitation({ studentId, setStudentId, onDone }) {
   }
 
   return (
-    <div className="grid lg:grid-cols-[1fr_340px] gap-4 items-start">
+    <div className="grid lg:grid-cols-[minmax(0,1fr)_340px] [&>*]:min-w-0 gap-4 items-start">
       <div>
         <PageNav page={page} setPage={setPage} />
         <MushafPage page={page} marks={marks} onWord={(word, rect) => setMenu({ word, rect })} />
@@ -86,3 +86,4 @@ export default function Recitation({ studentId, setStudentId, onDone }) {
     </div>
   )
 }
+

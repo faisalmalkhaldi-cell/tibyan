@@ -1,4 +1,4 @@
-// طبقة البيانات: LocalStorage الآن. لاحقاً يمكن استبدال الدوال في `actions` باستدعاءات Supabase دون تغيير الواجهات.
+﻿// طبقة البيانات: LocalStorage الآن. لاحقاً يمكن استبدال الدوال في `actions` باستدعاءات Supabase دون تغيير الواجهات.
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import { seed } from './seed'
 import { uid, todayISO } from './utils'
@@ -41,8 +41,11 @@ export function StoreProvider({ children }) {
       const rest = d.attendance.filter((a) => !(a.studentId === studentId && a.date === date))
       return { ...d, attendance: status ? [...rest, { id: uid(), studentId, date, status }] : rest }
     }),
+    replaceDb: (n) => setDb({ ...n, auth: n.auth ?? null }),
+    clearData: () => setDb((d) => ({ auth: d.auth, teacher: d.teacher, students: [], sessions: [], attendance: [] })),
     resetDemo: () => { const s = seed(); setDb({ ...s, auth: null }) },
   }), [])
 
   return <Ctx.Provider value={{ db, ...actions }}>{children}</Ctx.Provider>
 }
+

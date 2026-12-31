@@ -1,4 +1,4 @@
-import { useStore } from '../store'
+﻿import { useStore } from '../store'
 
 export default function Shell({ tabs, tab, setTab, children }) {
   const { db, login, logout, resetDemo } = useStore()
@@ -6,7 +6,7 @@ export default function Shell({ tabs, tab, setTab, children }) {
   const student = db.students.find((s) => s.id === studentId)
   const who = role === 'teacher' ? db.teacher.name : student?.name
 
-  const switchRole = () => (role === 'teacher' ? login('student', db.students[0]?.id) : login('teacher'))
+  const switchRole = () => (role === 'teacher' ? db.students[0] && login('student', db.students[0].id) : login('teacher'))
 
   return (
     <div className="min-h-screen md:flex">
@@ -33,7 +33,7 @@ export default function Shell({ tabs, tab, setTab, children }) {
       <div className="flex-1 min-w-0 flex flex-col">
         <header className="sticky top-0 z-30 bg-brand-800 md:bg-paper md:border-b md:border-gold-100 text-white md:text-brand-800 px-4 py-2.5 flex items-center justify-between">
           <div>
-            <div className="font-quran text-2xl md:hidden text-gold-300 leading-none">تبيان</div>
+            <div className="font-quran text-2xl md:hidden text-gold-300 leading-snug">تبيان</div>
             <div className="text-sm font-bold md:text-base">مرحباً، {who}</div>
           </div>
           <div className="flex gap-2 md:hidden">
@@ -43,7 +43,7 @@ export default function Shell({ tabs, tab, setTab, children }) {
           <button className="hidden md:inline text-xs text-gray-500 hover:text-red-600" onClick={() => confirm('إعادة البيانات التجريبية؟') && resetDemo()}>إعادة ضبط البيانات التجريبية</button>
         </header>
 
-        <main className="flex-1 p-3 sm:p-5 pb-24 md:pb-6 max-w-6xl w-full mx-auto">{children}</main>
+        <main className="min-w-0 flex-1 p-3 sm:p-5 pb-24 md:pb-6 max-w-6xl w-full mx-auto">{children}</main>
 
         {/* شريط سفلي للجوال */}
         <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-gold-300 flex pb-[env(safe-area-inset-bottom)]">
@@ -58,3 +58,6 @@ export default function Shell({ tabs, tab, setTab, children }) {
     </div>
   )
 }
+
+
+

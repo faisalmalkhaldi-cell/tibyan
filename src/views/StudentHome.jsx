@@ -1,4 +1,4 @@
-import { useStore } from '../store'
+﻿import { useStore } from '../store'
 import { Ring, Stars } from '../components/ui'
 import { studentStats, wirdLabel, fmtDate, toAr } from '../utils'
 
@@ -11,7 +11,7 @@ export default function StudentHome({ goMushaf }) {
   return (
     <div className="space-y-4">
       <div className="rounded-3xl bg-gradient-to-br from-brand-800 to-brand-600 text-white p-5 flex flex-wrap items-center gap-5 border-2 border-gold-400/60">
-        <Ring value={s.wirdDone} size={130} label="من الورد" />
+        <Ring value={s.wirdDone} size={130} dark label="من الورد" />
         <div className="flex-1 min-w-52">
           <div className="text-gold-300 text-sm">وِردك اليومي</div>
           <div className="font-quran text-2xl leading-loose">{wirdLabel(s.wird)}</div>
@@ -35,3 +35,4 @@ export default function StudentHome({ goMushaf }) {
     </div>
   )
 }
+

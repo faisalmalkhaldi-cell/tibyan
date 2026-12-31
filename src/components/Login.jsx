@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { useStore } from '../store'
 
 export default function Login() {
@@ -15,7 +15,7 @@ export default function Login() {
       <div className="w-full max-w-md">
         <div className="text-center mb-6">
           <div className="w-20 h-20 mx-auto rounded-full border-2 border-gold-400 flex items-center justify-center text-gold-300 font-quran text-3xl">﷽</div>
-          <h1 className="font-quran text-5xl text-gold-300 mt-3">تبيان</h1>
+          <h1 className="font-quran text-5xl text-gold-300 mt-3 leading-snug">تبيان</h1>
           <p className="text-brand-100 text-sm mt-1">منصة متابعة تحفيظ القرآن الكريم</p>
         </div>
 
@@ -45,10 +45,13 @@ export default function Login() {
           </div>
           <div className="grid grid-cols-2 gap-2">
             <button type="button" className="btn-gold" onClick={() => login('teacher')}>👳 تجربة كمعلم</button>
-            <button type="button" className="btn-gold" onClick={() => login('student', db.students[0]?.id)}>📖 تجربة كطالب</button>
+            <button type="button" className="btn-gold" disabled={!db.students.length} onClick={() => login('student', db.students[0]?.id)}>📖 تجربة كطالب</button>
           </div>
         </form>
       </div>
     </div>
   )
 }
+
+
+
