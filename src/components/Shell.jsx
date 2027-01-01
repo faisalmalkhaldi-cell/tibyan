@@ -1,7 +1,7 @@
 ﻿import { useStore } from '../store'
 
 export default function Shell({ tabs, tab, setTab, children }) {
-  const { db, login, logout, resetDemo } = useStore()
+  const { db, login, logout, resetDemo, isCloud, syncError, clearError } = useStore()
   const { role, studentId } = db.auth
   const student = db.students.find((s) => s.id === studentId)
   const who = role === 'teacher' ? db.teacher.name : student?.name
@@ -24,9 +24,11 @@ export default function Shell({ tabs, tab, setTab, children }) {
             </button>
           ))}
         </nav>
-        <button className="btn bg-brand-700 hover:bg-brand-600 text-gold-300 w-full mb-2" onClick={switchRole}>
-          ⇄ التبديل إلى {role === 'teacher' ? 'الطالب' : 'المعلم'} (تجريبي)
-        </button>
+        {!isCloud && (
+          <button className="btn bg-brand-700 hover:bg-brand-600 text-gold-300 w-full mb-2" onClick={switchRole}>
+            ⇄ التبديل إلى {role === 'teacher' ? 'الطالب' : 'المعلم'} (تجريبي)
+          </button>
+        )}
         <button className="btn bg-transparent text-brand-200 hover:bg-brand-700 w-full" onClick={logout}>تسجيل الخروج</button>
       </aside>
 
@@ -37,11 +39,14 @@ export default function Shell({ tabs, tab, setTab, children }) {
             <div className="text-sm font-bold md:text-base">مرحباً، {who}</div>
           </div>
           <div className="flex gap-2 md:hidden">
-            <button className="btn bg-brand-700 text-gold-300 !px-3 !py-1.5 text-xs" onClick={switchRole}>⇄ {role === 'teacher' ? 'طالب' : 'معلم'}</button>
+            {!isCloud && <button className="btn bg-brand-700 text-gold-300 !px-3 !py-1.5 text-xs" onClick={switchRole}>⇄ {role === 'teacher' ? 'طالب' : 'معلم'}</button>}
             <button className="btn bg-brand-700 text-white !px-3 !py-1.5 text-xs" onClick={logout}>خروج</button>
           </div>
-          <button className="hidden md:inline text-xs text-gray-500 hover:text-red-600" onClick={() => confirm('إعادة البيانات التجريبية؟') && resetDemo()}>إعادة ضبط البيانات التجريبية</button>
+          {isCloud
+            ? <span className="hidden md:inline text-xs text-brand-600">☁ متزامن مع الحساب</span>
+            : <span className="hidden md:inline text-xs text-gold-600">وضع تجريبي محلي</span>}
         </header>
+        {syncError && <div className="bg-red-50 text-red-700 text-sm px-4 py-2 flex justify-between"><span>{syncError}</span><button onClick={clearError}>✕</button></div>}
 
         <main className="min-w-0 flex-1 p-3 sm:p-5 pb-24 md:pb-6 max-w-6xl w-full mx-auto">{children}</main>
 

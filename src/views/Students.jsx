@@ -22,10 +22,20 @@ export function ErrorBars({ sessions }) {
 }
 
 function AddStudent({ onClose }) {
-  const { addStudent } = useStore()
+  const { addStudent, isCloud, setStudentAccount } = useStore()
+  const [acc, setAcc] = useState({ user: '', pass: '' })
+  const [err, setErr] = useState('')
   const [f, setF] = useState({ name: '', age: '', level: 'مبتدئ', phone: '' })
   const [wird, setWird] = useState({ fromSurah: 1, fromAyah: 1, toSurah: 1, toAyah: 7 })
-  const submit = (e) => { e.preventDefault(); if (f.name.trim()) { addStudent({ ...f, name: f.name.trim(), age: +f.age || null, wird }); onClose() } }
+  const submit = async (e) => {
+    e.preventDefault()
+    if (!f.name.trim()) return
+    const id = addStudent({ ...f, name: f.name.trim(), age: +f.age || null, wird })
+    if (isCloud && acc.user && acc.pass) {
+      try { await setStudentAccount(id, acc.user, acc.pass) } catch (ex) { setErr('أُضيف الطالب لكن تعذّر إنشاء حسابه: ' + ex.message); return }
+    }
+    onClose()
+  }
   return (
     <form onSubmit={submit} className="card space-y-3 border-gold-400">
       <h3 className="font-bold text-brand-800">إضافة طالب جديد</h3>
@@ -37,7 +47,38 @@ function AddStudent({ onClose }) {
         <div><label className="label">جوال ولي الأمر</label><input className="input" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} /></div>
       </div>
       <div><span className="label">الورد الابتدائي</span><WirdPicker value={wird} onChange={setWird} /></div>
+      {isCloud && (
+        <div className="grid sm:grid-cols-2 gap-3 bg-gold-100/50 rounded-xl p-3">
+          <div className="sm:col-span-2 text-xs text-gray-600">حساب دخول الطالب (اختياري، يمكن إضافته لاحقاً من ملفه)</div>
+          <div><label className="label">اسم المستخدم (إنجليزي)</label><input dir="ltr" className="input" value={acc.user} onChange={(e) => setAcc({ ...acc, user: e.target.value })} placeholder="ahmad_12" /></div>
+          <div><label className="label">كلمة المرور (٦ أحرف فأكثر)</label><input dir="ltr" className="input" value={acc.pass} onChange={(e) => setAcc({ ...acc, pass: e.target.value })} /></div>
+        </div>
+      )}
+      {err && <p className="text-sm text-red-700">{err}</p>}
       <div className="flex gap-2"><button className="btn-primary">إضافة</button><button type="button" className="btn-ghost" onClick={onClose}>إلغاء</button></div>
+    </form>
+  )
+}
+
+function AccountBox({ student }) {
+  const { setStudentAccount, isCloud } = useStore()
+  const [u, setU] = useState('')
+  const [p, setP] = useState('')
+  const [m, setM] = useState('')
+  if (!isCloud) return null
+  const go = async (e) => {
+    e.preventDefault(); setM('')
+    try { await setStudentAccount(student.id, u, p); setM('تم الحفظ ✓'); setP('') } catch (ex) { setM('تعذّر: ' + ex.message) }
+  }
+  return (
+    <form onSubmit={go} className="card space-y-2">
+      <h3 className="font-bold text-brand-800">حساب دخول الطالب {student.userId ? '(مفعّل)' : '(غير مُنشأ)'}</h3>
+      <div className="grid sm:grid-cols-3 gap-2 items-end">
+        {!student.userId && <div><label className="label">اسم المستخدم (إنجليزي)</label><input dir="ltr" required className="input" value={u} onChange={(e) => setU(e.target.value)} /></div>}
+        <div><label className="label">{student.userId ? 'كلمة مرور جديدة' : 'كلمة المرور'}</label><input dir="ltr" required minLength={6} className="input" value={p} onChange={(e) => setP(e.target.value)} /></div>
+        <button className="btn-primary">{student.userId ? 'تغيير كلمة المرور' : 'إنشاء الحساب'}</button>
+      </div>
+      {m && <p className="text-sm text-brand-700">{m}</p>}
     </form>
   )
 }
@@ -75,6 +116,7 @@ function Profile({ id, onBack, onRecite }) {
         </div>
       </div>
 
+      <AccountBox student={s} />
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         {[['الجلسات', toAr(st.sessions.length)], ['متوسط التقييم', toAr(st.avgRating.toFixed(1))], ['نسبة الحضور', toAr(st.attRate) + '٪'], ['أخطاء / ترددات', `${toAr(st.errors)} / ${toAr(st.hesitations)}`]].map(([l, v]) => (
           <div key={l} className="card text-center"><div className="text-2xl font-bold text-brand-700">{v}</div><div className="text-xs text-gray-500">{l}</div></div>
