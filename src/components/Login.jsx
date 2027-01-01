@@ -40,8 +40,8 @@ export default function Login() {
         </div>
 
         <form onSubmit={submit} className="bg-paper rounded-3xl p-5 shadow-2xl border-2 border-gold-400/70 space-y-3">
-          <div className="grid grid-cols-2 gap-2 bg-brand-50 p-1 rounded-xl">
-            {[['teacher', 'معلم'], ['student', 'طالب']].map(([k, l]) => (
+          <div className="grid grid-cols-3 gap-1.5 bg-brand-50 p-1 rounded-xl">
+            {[['teacher', 'معلم'], ['student', 'طالب'], ['admin', 'مدير']].map(([k, l]) => (
               <button type="button" key={k} onClick={() => { setRole(k); setSignup(false); setErr('') }}
                 className={`py-2 rounded-lg text-sm font-bold transition ${role === k ? 'bg-brand-700 text-white shadow' : 'text-brand-700'}`}>{l}</button>
             ))}

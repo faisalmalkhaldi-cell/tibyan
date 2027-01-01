@@ -4,7 +4,8 @@ export default function Shell({ tabs, tab, setTab, children }) {
   const { db, login, logout, resetDemo, isCloud, syncError, clearError } = useStore()
   const { role, studentId } = db.auth
   const student = db.students.find((s) => s.id === studentId)
-  const who = role === 'teacher' ? db.teacher.name : student?.name
+  const who = role === 'student' ? student?.name : db.teacher.name
+  const roleTitle = role === 'admin' ? 'لوحة المدير' : role === 'teacher' ? 'لوحة المعلم' : 'لوحة الطالب'
 
   const switchRole = () => (role === 'teacher' ? db.students[0] && login('student', db.students[0].id) : login('teacher'))
 
@@ -14,7 +15,7 @@ export default function Shell({ tabs, tab, setTab, children }) {
       <aside className="hidden md:flex w-60 shrink-0 flex-col bg-brand-800 text-brand-100 p-4 sticky top-0 h-screen">
         <div className="text-center py-4 border-b border-gold-500/40">
           <div className="font-quran text-4xl text-gold-300">تبيان</div>
-          <div className="text-xs mt-1">{role === 'teacher' ? 'لوحة المعلم' : 'لوحة الطالب'}</div>
+          <div className="text-xs mt-1">{roleTitle}</div>
         </div>
         <nav className="mt-4 space-y-1 flex-1">
           {tabs.map((t) => (
@@ -43,7 +44,7 @@ export default function Shell({ tabs, tab, setTab, children }) {
             <button className="btn bg-brand-700 text-white !px-3 !py-1.5 text-xs" onClick={logout}>خروج</button>
           </div>
           {isCloud
-            ? <span className="hidden md:inline text-xs text-brand-600">☁ متزامن مع الحساب</span>
+            ? <span className="hidden md:inline text-xs text-brand-600">{role === 'admin' ? '☁ حساب المدير' : '☁ متزامن مع الحساب'}</span>
             : <span className="hidden md:inline text-xs text-gold-600">وضع تجريبي محلي</span>}
         </header>
         {syncError && <div className="bg-red-50 text-red-700 text-sm px-4 py-2 flex justify-between"><span>{syncError}</span><button onClick={clearError}>✕</button></div>}

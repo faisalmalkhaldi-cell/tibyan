@@ -10,7 +10,15 @@ import StudentHome from './views/StudentHome'
 import StudentMushaf from './views/StudentMushaf'
 import StudentHistory from './views/StudentHistory'
 import Settings from './views/Settings'
+import { AdminOverview, AdminTeachers, AdminStudents, AdminSessions } from './views/Admin'
 
+const ADMIN_TABS = [
+  { id: 'overview', label: 'الرئيسية', icon: '🏛️' },
+  { id: 'teachers', label: 'المدرسون', icon: '👨‍🏫' },
+  { id: 'students', label: 'الطلاب', icon: '👥' },
+  { id: 'sessions', label: 'الجلسات', icon: '📝' },
+  { id: 'settings', label: 'الإعدادات', icon: '⚙️' },
+]
 const TEACHER_TABS = [
   { id: 'students', label: 'الطلاب', icon: '👥' },
   { id: 'recite', label: 'التسميع', icon: '📖' },
@@ -31,14 +39,16 @@ export default function App() {
   const [profile, setProfile] = useState(null)
 
   if (!db.auth) return <Login />
-  const teacher = db.auth.role === 'teacher'
-  if (!teacher && !db.students.some((s) => s.id === db.auth.studentId))
+  const role = db.auth.role
+  if (role === 'student' && !db.students.some((s) => s.id === db.auth.studentId)) {
     return (
       <div className="min-h-screen flex items-center justify-center p-6 text-center">
         <div className="card"><p className="mb-3">لا يوجد حساب طالب بهذا الاسم.</p><button className="btn-primary" onClick={logout}>رجوع</button></div>
       </div>
     )
-  const tabs = teacher ? TEACHER_TABS : STUDENT_TABS
+  }
+
+  const tabs = role === 'admin' ? ADMIN_TABS : role === 'teacher' ? TEACHER_TABS : STUDENT_TABS
   const cur = tabs.some((t) => t.id === tab) ? tab : tabs[0].id
 
   const startRecite = (id) => { setReciteFor(id); setTab('recite') }
@@ -46,7 +56,15 @@ export default function App() {
 
   return (
     <Shell tabs={tabs} tab={cur} setTab={(t) => { if (t === 'students') setProfile(null); setTab(t) }}>
-      {teacher ? (
+      {role === 'admin' ? (
+        <>
+          {cur === 'overview' && <AdminOverview go={setTab} />}
+          {cur === 'teachers' && <AdminTeachers />}
+          {cur === 'students' && <AdminStudents />}
+          {cur === 'sessions' && <AdminSessions />}
+          {cur === 'settings' && <Settings />}
+        </>
+      ) : role === 'teacher' ? (
         <>
           {cur === 'students' && <Students profile={profile} setProfile={setProfile} onRecite={startRecite} />}
           {cur === 'recite' && <Recitation studentId={reciteFor} setStudentId={setReciteFor} onDone={openProfile} />}
@@ -64,9 +82,3 @@ export default function App() {
     </Shell>
   )
 }
-
-
-
-
-
-
