@@ -1,0 +1,6 @@
+{
+  "appId": "com.tibyan.app",
+  "appName": "تبيان",
+  "webDir": "dist",
+  "android": { "allowMixedContent": false }
+}

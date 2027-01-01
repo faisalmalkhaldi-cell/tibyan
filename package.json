@@ -1,23 +1,59 @@
 {
-  "name": "tibyan",
-  "private": true,
-  "version": "0.1.0",
-  "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
-  },
-  "dependencies": {
-    "@supabase/supabase-js": "2.121.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
-  },
-  "devDependencies": {
-    "@vitejs/plugin-react": "^4.3.1",
-    "autoprefixer": "^10.4.20",
-    "postcss": "^8.4.41",
-    "tailwindcss": "^3.4.10",
-    "vite": "^5.4.0"
-  }
+    "name":  "tibyan",
+    "private":  true,
+    "version":  "0.1.0",
+    "type":  "module",
+    "scripts":  {
+                    "dev":  "vite",
+                    "build":  "vite build",
+                    "preview":  "vite preview",
+                    "electron:build":  "vite build \u0026\u0026 electron-builder --win nsis --publish never"
+                },
+    "dependencies":  {
+                         "@capacitor/android":  "9.2.1",
+                         "@capacitor/core":  "9.2.1",
+                         "@fontsource/amiri-quran":  "6.0.1",
+                         "@fontsource/cairo":  "6.0.0",
+                         "@supabase/supabase-js":  "2.121.0",
+                         "react":  "^18.3.1",
+                         "react-dom":  "^18.3.1"
+                     },
+    "devDependencies":  {
+                            "@capacitor/assets":  "4.0.0",
+                            "@capacitor/cli":  "9.2.1",
+                            "@vitejs/plugin-react":  "^4.3.1",
+                            "autoprefixer":  "^10.4.20",
+                            "electron":  "45.8.3",
+                            "electron-builder":  "26.18.0",
+                            "postcss":  "^8.4.41",
+                            "tailwindcss":  "^3.4.10",
+                            "vite":  "^5.4.0"
+                        },
+    "main":  "electron/main.cjs",
+    "description":  "Tibyan - Quran memorization app",
+    "author":  "Tibyan",
+    "build":  {
+                  "appId":  "com.tibyan.app",
+                  "productName":  "Tibyan",
+                  "directories":  {
+                                      "output":  "release"
+                                  },
+                  "files":  [
+                                "dist/**",
+                                "electron/**",
+                                "public/icon-512.png",
+                                "package.json"
+                            ],
+                  "win":  {
+                              "target":  [
+                                             "nsis"
+                                         ],
+                              "icon":  "assets/icon.png",
+                              "artifactName":  "Tibyan-Setup.${ext}"
+                          },
+                  "nsis":  {
+                               "oneClick":  false,
+                               "allowToChangeInstallationDirectory":  true
+                           }
+              }
 }
